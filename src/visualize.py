@@ -52,8 +52,8 @@ def plot_benchmark_and_timeline(
         edgecolor="#222222",
         label=primary_label,
     )
-    for bar, val in zip(bars1, p_means):
-        axes[0].text(bar.get_x() + bar.get_width() / 2, val + 2.0, f"{val:.1f}%", ha="center", va="bottom", fontsize=9, fontweight="bold")
+    for bar, val, std in zip(bars1, p_means, p_stds):
+        axes[0].text(bar.get_x() + bar.get_width() / 2, val + std + 1.5, f"{val:.1f}%", ha="center", va="bottom", fontsize=9, fontweight="bold")
 
     if show_secondary:
         l_means = [loso_res[m]["mean_accuracy"] * 100.0 for m in model_names]
@@ -68,13 +68,13 @@ def plot_benchmark_and_timeline(
             edgecolor="#222222",
             label="Cross-Subject (LOSO)",
         )
-        for bar, val in zip(bars2, l_means):
-            axes[0].text(bar.get_x() + bar.get_width() / 2, val + 2.0, f"{val:.1f}%", ha="center", va="bottom", fontsize=9, fontweight="bold")
+        for bar, val, std in zip(bars2, l_means, l_stds):
+            axes[0].text(bar.get_x() + bar.get_width() / 2, val + std + 1.5, f"{val:.1f}%", ha="center", va="bottom", fontsize=9, fontweight="bold")
 
     axes[0].axhline(50.0, color="#666666", linestyle="--", linewidth=1.1, label="Chance Level (50%)")
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(short_names, fontsize=8.5)
-    axes[0].set_ylim(30, 108)
+    axes[0].set_ylim(25, 105)
     axes[0].set_ylabel("Classification Accuracy (%)")
     axes[0].set_title("A. Decoder Performance (Mean ± SD)", fontsize=10.5, loc="left")
     axes[0].legend(loc="lower right", fontsize=8)
@@ -120,7 +120,14 @@ def plot_mne_neurophysiology(
 
     csp = CSP(n_components=4, reg="ledoit_wolf", log=True, norm_trace=False)
     csp.fit(X_mi, y_mi)
-    fig_csp = csp.plot_patterns(ep_mi.info, ch_type="eeg", units="Patterns (AU)", size=2.2, show=False)
+    fig_csp = csp.plot_patterns(
+        ep_mi.info,
+        components=list(range(csp.n_components)),
+        ch_type="eeg",
+        units="Patterns (AU)",
+        size=2.2,
+        show=False,
+    )
     fig_csp.suptitle("Common Spatial Patterns (CSP) — 64-Channel Sensorimotor Topographies", fontsize=11, fontweight="bold", y=1.02)
     fig_csp.savefig(csp_topomap_path, dpi=180, bbox_inches="tight")
     plt.close(fig_csp)
