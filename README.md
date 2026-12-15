@@ -78,6 +78,11 @@ Evaluated on **225 trials** across **64 EEG channels** (`160.0 Hz`, `0.5–3.0 s
 | **FBCSP + MI + Shrinkage LDA** | 41.8% ± 7.7% | 0.417 | -0.186 |
 | **Riemannian Tangent Space + LR** | 50.2% ± 7.5% | 0.499 | 0.009 |
 
+### Key Findings & Next Steps
+- **Calibration vs. Zero-Calibration Gap:** Within-subject decoding reaches **67.1% accuracy (ROC-AUC up to 0.732)** with high inter-subject variance (±13.0%–16.8%), whereas zero-calibration LOSO drops to chance (~50.2%) across N=5 subjects—directly illustrating cross-subject spatial covariance shift in non-invasive EEG.
+- **Small-Sample Regularization:** With ~36 training trials per fold across 64 channels, single-band **CSP + Shrinkage LDA** and **Riemannian Tangent Space + L2 LR** outperform multi-band **FBCSP**, which overfits when estimating 7 separate filter-bank covariance matrices from limited per-subject data.
+- **Planned Transfer-Learning Extensions:** Scaling to 30+ subjects and adding unsupervised **Euclidean Alignment (EA)** / **Riemannian Procrustes Analysis (RPA)** to align subject covariance distributions prior to LOSO decoding.
+
 ### Visualizations
 
 ![Benchmark & Timeline](outputs/bci_benchmark_and_timeline.png)
